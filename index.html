@@ -1,1 +1,831 @@
-^^
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveAnime — Coming Soon</title>
+  <meta name="description" content="將單張圖片轉為動態角色，全本地運算，一鍵拆層、生成扭曲與圖層動畫並匯出 GIF/MP4。" />
+  <meta property="og:title" content="LiveAnime — Coming Soon" />
+  <meta property="og:description" content="將單張圖片轉為動態角色，全本地運算，一鍵拆層、生成扭曲與圖層動畫並匯出 GIF/MP4。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://acriz01.github.io/liveanime-site/demo.gif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #090a0d;
+      --surface-elevated: rgba(18, 20, 27, 0.66);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --text-primary: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, 'Microsoft JhengHei', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(244, 114, 182, 0.05), transparent 42%),
+        var(--bg-canvas);
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Status Bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 6px;
+    }
+
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #f3f4f6;
+      min-width: 0;
+    }
+
+    .pulse-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .pulse-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #9ca3af;
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    .pulse-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .pulse-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .sparkle-icon {
+      width: 16px;
+      height: 16px;
+      color: #fcd34d;
+      flex-shrink: 0;
+      animation: sparklePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% {
+        transform: scale(0.85) rotate(0deg);
+        opacity: 0.7;
+        filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.45));
+      }
+      50% {
+        transform: scale(1.18) rotate(45deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.72));
+      }
+    }
+
+    .status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e5e7eb;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Main Rounded Viewport (Auto-height for previews) */
+    .viewport-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 36px;
+      background: #090a0d;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .viewport-surface {
+      position: relative;
+      width: 100%;
+      min-height: 560px;
+      border-radius: 35px;
+      overflow: hidden;
+      background: #0b0c10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 42px 28px;
+      touch-action: pan-y;
+    }
+
+    #loader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Soft Vignette Feathering Overlay */
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 88% 84% at 50% 50%,
+          rgba(9, 10, 13, 0.14) 0%,
+          rgba(9, 10, 13, 0.34) 44%,
+          rgba(9, 10, 13, 0.62) 76%,
+          rgba(9, 10, 13, 0.86) 100%),
+        linear-gradient(180deg,
+          rgba(9, 10, 13, 0.45) 0%,
+          rgba(9, 10, 13, 0) 20%,
+          rgba(9, 10, 13, 0) 80%,
+          rgba(9, 10, 13, 0.58) 100%);
+    }
+
+    /* Center Content Card */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 28px;
+      border-radius: 28px;
+      background: rgba(9, 10, 13, 0.50);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 15%, #e2e8f0 55%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+      line-height: 1.7;
+      color: #d1d5db;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    /* Before / After Preview Showcase */
+    .preview-compare {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .preview-card {
+      margin: 0;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(9, 10, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-card.is-result {
+      border-color: rgba(56, 189, 248, 0.32);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.10);
+    }
+
+    .preview-media {
+      width: 100%;
+      height: 260px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .preview-media img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .preview-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+    }
+
+    .preview-card.is-result .preview-label {
+      color: #bae6fd;
+    }
+
+    .preview-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #7dd3fc;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .preview-arrow svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      letter-spacing: 0.01em;
+    }
+
+    /* Bottom Helper Row */
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 0 6px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .stage-meta .mono-tag {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 12px 20px;
+      }
+
+      .viewport-frame {
+        border-radius: 28px;
+      }
+
+      .viewport-surface {
+        min-height: 440px;
+        border-radius: 27px;
+        padding: 24px 14px;
+      }
+
+      .hero-content {
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+
+      .preview-compare {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .preview-media {
+        height: auto;
+        min-height: 160px;
+        max-height: 300px;
+      }
+
+      .preview-media img {
+        max-height: 280px;
+      }
+
+      .preview-arrow svg {
+        transform: rotate(90deg);
+      }
+
+      .status-left {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dots span,
+      .sparkle-icon,
+      .badge-dot {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Top Status Bar -->
+    <div class="status-bar">
+      <div class="status-left" aria-live="polite">
+        <span class="pulse-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <svg class="sparkle-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.3 6.9L21 12l-6.7 3.1L12 22l-2.3-6.9L3 12l6.7-3.1L12 2z" />
+        </svg>
+        <span id="status-text" class="status-text">正在建構 LiveAnime</span>
+      </div>
+
+      <button id="lang-toggle" type="button" class="lang-btn" aria-label="Switch language">
+        EN
+      </button>
+    </div>
+
+    <!-- Rounded Dark Wave Viewport -->
+    <section class="viewport-frame" aria-label="LiveAnime Coming Soon">
+      <div id="viewport-surface" class="viewport-surface">
+        <canvas id="loader-canvas" aria-hidden="true"></canvas>
+        <div class="vignette-overlay" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="hero-badge">Coming Soon · 開發中</span>
+          </div>
+
+          <h1 class="hero-title">LiveAnime</h1>
+
+          <p id="hero-desc" class="hero-desc">
+            將單張圖片轉為動態角色，全本地運算，一鍵拆層、生成扭曲與圖層動畫並匯出 GIF/MP4。
+          </p>
+
+          <!-- 原圖與 GIF 對比展示（若檔名或副檔名不同，請直接改 src 屬性） -->
+          <div class="preview-compare">
+            <figure class="preview-card">
+              <div class="preview-media">
+                <img id="img-original" src="original.jpg" alt="靜態原圖" />
+              </div>
+              <figcaption id="label-before" class="preview-label">靜態原圖</figcaption>
+            </figure>
+
+            <div class="preview-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </div>
+
+            <figure class="preview-card is-result">
+              <div class="preview-media">
+                <img id="img-demo" src="demo.gif" alt="生成後的動態角色 GIF" />
+              </div>
+              <figcaption id="label-after" class="preview-label">生成動畫（GIF）</figcaption>
+            </figure>
+          </div>
+
+          <div id="feature-pills" class="feature-pills">
+            <span class="pill">單圖一鍵拆層</span>
+            <span class="pill">匯入已分圖層</span>
+            <span class="pill">扭曲與圖層動畫</span>
+            <span class="pill">匯出 GIF / MP4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Meta -->
+    <footer class="stage-meta">
+      <span id="hint-text">移動游標或觸控可微調 3D 波浪視差</span>
+      <span id="footer-note" class="mono-tag">全本地運算 · 預計開源分享 (As-is)</span>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Language Switcher (繁中 / EN)
+    // =========================================================================
+    const COPY = {
+      'zh-Hant': {
+        toggle: 'EN',
+        status: '正在建構 LiveAnime',
+        badge: 'Coming Soon · 開發中',
+        desc: '將單張圖片轉為動態角色，全本地運算，一鍵拆層、生成扭曲與圖層動畫並匯出 GIF/MP4。',
+        before: '靜態原圖',
+        after: '生成動畫（GIF）',
+        beforeAlt: '靜態原圖',
+        afterAlt: '生成後的動態角色 GIF',
+        pills: ['單圖一鍵拆層', '匯入已分圖層', '扭曲與圖層動畫', '匯出 GIF / MP4'],
+        hint: '移動游標或觸控可微調 3D 波浪視差',
+        note: '全本地運算 · 預計開源分享 (As-is)'
+      },
+      'en': {
+        toggle: '繁中',
+        status: 'Building LiveAnime',
+        badge: 'Coming Soon · In Development',
+        desc: 'Turn a single image into animated characters—fully local, one-click layer splitting, warp & layer animation, and GIF/MP4 export.',
+        before: 'Original Image',
+        after: 'Animated Output (GIF)',
+        beforeAlt: 'Original static illustration',
+        afterAlt: 'Generated animated character GIF',
+        pills: ['Auto Layer Split', 'Layered Import', 'Warp & Layer Anim', 'Export GIF / MP4'],
+        hint: 'Move cursor or touch to shift 3D wave parallax',
+        note: 'Local · Open Source (As-is)'
+      }
+    };
+
+    let currentLang = 'zh-Hant';
+    const langToggle = document.getElementById('lang-toggle');
+    const statusTextEl = document.getElementById('status-text');
+    const heroBadgeEl = document.getElementById('hero-badge');
+    const heroDescEl = document.getElementById('hero-desc');
+    const labelBeforeEl = document.getElementById('label-before');
+    const labelAfterEl = document.getElementById('label-after');
+    const imgOriginalEl = document.getElementById('img-original');
+    const imgDemoEl = document.getElementById('img-demo');
+    const pillsWrapEl = document.getElementById('feature-pills');
+    const hintTextEl = document.getElementById('hint-text');
+    const footerNoteEl = document.getElementById('footer-note');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      langToggle.textContent = t.toggle;
+      statusTextEl.textContent = t.status;
+      heroBadgeEl.textContent = t.badge;
+      heroDescEl.textContent = t.desc;
+      labelBeforeEl.textContent = t.before;
+      labelAfterEl.textContent = t.after;
+      imgOriginalEl.alt = t.beforeAlt;
+      imgDemoEl.alt = t.afterAlt;
+      hintTextEl.textContent = t.hint;
+      footerNoteEl.textContent = t.note;
+
+      pillsWrapEl.innerHTML = '';
+      t.pills.forEach((label) => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = label;
+        pillsWrapEl.appendChild(span);
+      });
+    }
+
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'zh-Hant' ? 'en' : 'zh-Hant');
+    });
+
+    // =========================================================================
+    // 2. Pointer Parallax
+    // =========================================================================
+    const viewportSurface = document.getElementById('viewport-surface');
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    function updatePointer(clientX, clientY) {
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      pointer.tx = Math.max(-1, Math.min(1, (clientX / w) * 2 - 1));
+      pointer.ty = Math.max(-1, Math.min(1, (clientY / h) * 2 - 1));
+    }
+
+    window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+    document.addEventListener('pointerleave', () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+    });
+
+    // =========================================================================
+    // 3. WebGL RGB Sub-Pixel Wave Renderer (+ Canvas 2D Fallback)
+    // =========================================================================
+    const canvas = document.getElementById('loader-canvas');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const PARAMS = {
+      density: 64,
+      amplitude: 0.42,
+      speed: prefersReducedMotion ? 0.2 : 0.95,
+      dispersion: 1.0
+    };
+
+    const VS_SOURCE = `
+      attribute vec2 a_pos;
+      void main() {
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const FS_SOURCE = `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_pointer;
+      uniform float u_density;
+      uniform float u_amp;
+      uniform float u_dispersion;
+
+      float waveHeight(vec2 p, float t) {
+        float w1 = sin(p.x * 2.35 - t * 1.15) * cos(p.y * 1.85 + t * 0.72);
+        float w2 = sin((p.x + p.y) * 1.55 - t * 0.85) * 0.55;
+        float ridgeDist = (p.y - 0.18 * sin(p.x * 1.7 - t * 0.9)) * 2.2;
+        float ridge = exp(-(ridgeDist * ridgeDist)) * 0.65;
+        return (w1 + w2 + ridge) * u_amp;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));
+        float aspect = u_res.x / max(u_res.y, 1.0);
+
+        vec2 p = (uv - 0.5) * vec2(aspect * 2.4, 2.4);
+        p += u_pointer * vec2(0.42, 0.32);
+
+        float tiltY = p.y + 0.22 * sin(p.x * 1.4 + u_time * 0.5);
+        float depth = clamp(0.55 + 0.35 * (uv.y - 0.5) + 0.12 * u_pointer.y, 0.2, 1.0);
+
+        float cells = u_density;
+        vec2 gridCoord = vec2(p.x * cells * 0.34, tiltY * cells * 0.34);
+        vec2 cellId = floor(gridCoord);
+        vec2 cellUv = fract(gridCoord) - 0.5;
+
+        vec2 cellCenterWorld = (cellId + 0.5) / (cells * 0.34);
+        float h = waveHeight(cellCenterWorld, u_time);
+
+        float hDx = waveHeight(cellCenterWorld + vec2(0.08, 0.0), u_time) - h;
+        float hDy = waveHeight(cellCenterWorld + vec2(0.0, 0.08), u_time) - h;
+        float lighting = clamp(0.65 + (hDx * 1.9 - hDy * 1.4) + h * 0.55, 0.12, 1.45);
+
+        float disp = u_dispersion * 0.14;
+        float radiusBase = mix(0.16, 0.34, clamp(0.5 + h * 0.7, 0.0, 1.0)) * depth;
+
+        float rDot = smoothstep(radiusBase * 1.15, radiusBase * 0.15, length(cellUv - vec2(-disp, disp * 0.35)));
+        float gDot = smoothstep(radiusBase * 1.15, radiusBase * 0.15, length(cellUv - vec2(0.0, -disp * 0.25)));
+        float bDot = smoothstep(radiusBase * 1.15, radiusBase * 0.15, length(cellUv - vec2(disp, disp * 0.35)));
+
+        float envelope = smoothstep(1.35, 0.12, length((uv - 0.5) * vec2(aspect * 0.95, 1.15)));
+        float intensity = lighting * (0.35 + 0.65 * depth) * (0.65 + 0.55 * envelope);
+
+        vec3 rgb = vec3(
+          rDot * 1.05 * (0.75 + 0.45 * sin(cellId.x * 0.2 + u_time)),
+          gDot * 1.02 * (0.80 + 0.35 * cos(cellId.y * 0.2 - u_time)),
+          bDot * 1.08 * (0.78 + 0.40 * sin((cellId.x + cellId.y) * 0.15 + u_time))
+        ) * intensity;
+
+        vec3 sheen = mix(vec3(0.06, 0.12, 0.22), vec3(0.24, 0.14, 0.28), clamp(0.5 + h, 0.0, 1.0));
+        gl_FragColor = vec4(rgb + sheen * envelope * 0.18, 1.0);
+      }
+    `;
+
+    let gl = null;
+    let useWebGL = false;
+    let glUniforms = null;
+    let ctx2d = null;
+
+    function initWebGL() {
+      gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      if (!gl) return false;
+
+      const compile = (type, src) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, VS_SOURCE);
+      const fs = compile(gl.FRAGMENT_SHADER, FS_SOURCE);
+      if (!vs || !fs) return false;
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1, 1, -1, -1, 1,
+        -1, 1, 1, -1, 1, 1
+      ]), gl.STATIC_DRAW);
+
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      glUniforms = {
+        res: gl.getUniformLocation(prog, 'u_res'),
+        time: gl.getUniformLocation(prog, 'u_time'),
+        pointer: gl.getUniformLocation(prog, 'u_pointer'),
+        density: gl.getUniformLocation(prog, 'u_density'),
+        amp: gl.getUniformLocation(prog, 'u_amp'),
+        dispersion: gl.getUniformLocation(prog, 'u_dispersion')
+      };
+      return true;
+    }
+
+    useWebGL = initWebGL();
+    if (!useWebGL) {
+      ctx2d = canvas.getContext('2d');
+    }
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      useWebGL = false;
+      ctx2d = canvas.getContext('2d');
+    });
+
+    function resizeCanvas() {
+      const rect = viewportSurface.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      if (useWebGL && gl) {
+        gl.viewport(0, 0, w, h);
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (window.ResizeObserver) {
+      new ResizeObserver(resizeCanvas).observe(viewportSurface);
+    }
+    resizeCanvas();
+
+    function renderFallback2D(t) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      ctx2d.save();
+      ctx2d.scale(dpr, dpr);
+      ctx2d.fillStyle = '#090a0d';
+      ctx2d.fillRect(0, 0, w, h);
+
+      const step = Math.max(10, Math.round(28 - (PARAMS.density - 32) * 0.22));
+      const disp = PARAMS.dispersion * 2.4;
+
+      for (let y = 0; y < h; y += step) {
+        const ny = y / h;
+        for (let x = 0; x < w; x += step) {
+          const nx = x / w;
+          const wave = Math.sin(nx * 7 - t * 1.4) * Math.cos(ny * 5 + t * 0.8) * PARAMS.amplitude * 18;
+          const depth = 0.35 + 0.65 * ny;
+          const r = Math.max(1.1, step * 0.19 * depth);
+          const py = y + wave + pointer.y * 12;
+          const px = x + pointer.x * 12;
+
+          ctx2d.fillStyle = `rgba(255, 70, 95, ${0.62 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px - disp, py + disp * 0.4, r, 0, Math.PI * 2); ctx2d.fill();
+
+          ctx2d.fillStyle = `rgba(75, 235, 130, ${0.62 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px, py - disp * 0.3, r, 0, Math.PI * 2); ctx2d.fill();
+
+          ctx2d.fillStyle = `rgba(80, 155, 255, ${0.62 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px + disp, py + disp * 0.4, r, 0, Math.PI * 2); ctx2d.fill();
+        }
+      }
+      ctx2d.restore();
+    }
+
+    let simTime = 0;
+    let lastNow = performance.now();
+
+    function tick(now) {
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+      simTime += dt * PARAMS.speed;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.08;
+      pointer.y += (pointer.ty - pointer.y) * 0.08;
+
+      if (useWebGL && gl) {
+        gl.uniform2f(glUniforms.res, canvas.width, canvas.height);
+        gl.uniform1f(glUniforms.time, simTime);
+        gl.uniform2f(glUniforms.pointer, pointer.x, pointer.y);
+        gl.uniform1f(glUniforms.density, PARAMS.density);
+        gl.uniform1f(glUniforms.amp, PARAMS.amplitude);
+        gl.uniform1f(glUniforms.dispersion, PARAMS.dispersion);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      } else if (ctx2d) {
+        renderFallback2D(simTime);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    applyLanguage('zh-Hant');
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
