@@ -19,6 +19,7 @@
 * **匯入已分圖層**：也可直接從既有的分層專案開始製作。
 * **扭曲與圖層動畫**：一鍵生成柔和自然的角色動態。
 * **匯出 GIF / MP4**：輸出成品即可直接分享或使用。
+* **其他更多功能**
 
 ## 關於此倉庫
 
@@ -36,6 +37,7 @@ Turn a single illustration into an animated character—fully local, with one-cl
 * **Layered Import**: Start directly from an existing layered project.
 * **Warp & Layer Animation**: Generate smooth character motion automatically.
 * **GIF / MP4 Export**: Export ready-to-share animations anytime.
+* **And More**
 
 This repository hosts the GitHub Pages showcase site and preview assets for **LiveAnime**. The main application is currently in development and planned to be shared as open source.
 
