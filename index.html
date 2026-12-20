@@ -178,4 +178,1155 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
-      font-size:
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(3.1rem, 5.8vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin-bottom: 18px;
+      background: linear-gradient(125deg, #ffffff 8%, #f1f5f9 42%, #bae6fd 78%, #fcd6b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-desc {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 460px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Clean 2x2 Feature Spec Grid */
+    .spec-grid {
+      width: 100%;
+      max-width: 470px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: rgba(12, 14, 20, 0.54);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .spec-item:hover {
+      border-color: var(--hairline-strong);
+      background: rgba(16, 19, 27, 0.68);
+      transform: translateY(-1px);
+    }
+
+    .spec-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #bae6fd;
+      margin-top: 1px;
+    }
+
+    .spec-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .spec-text {
+      min-width: 0;
+    }
+
+    .spec-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .spec-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* Clean subtle metadata line (no As-is) */
+    .meta-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: rgba(203, 213, 225, 0.76);
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .meta-line .sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(203, 213, 225, 0.45);
+    }
+
+    /* -------------------------------------------------------
+       Right Column: Artwork Showcase Stage
+       ------------------------------------------------------- */
+    .stage-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      perspective: 1200px;
+      animation: fadeRise 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Harmonized ambient aura matching bunny illustration palette */
+    .ambient-aura {
+      position: absolute;
+      inset: -12% -8% -8%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(58px);
+      opacity: 0.56;
+      background:
+        radial-gradient(circle at 68% 36%, rgba(251, 191, 114, 0.28), transparent 46%),
+        radial-gradient(circle at 74% 72%, rgba(167, 139, 250, 0.32), transparent 50%),
+        radial-gradient(circle at 32% 62%, rgba(56, 189, 248, 0.22), transparent 52%);
+      animation: auraBreathe 6.5s ease-in-out infinite;
+    }
+
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.48; transform: scale(0.98); }
+      50% { opacity: 0.66; transform: scale(1.03); }
+    }
+
+    .stage-tilt {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 610px;
+      transition: transform 0.22s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    /* Side-by-Side Tight Portrait Pair */
+    .pair-stage {
+      position: relative;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .pair-stage[hidden],
+    .split-wrap[hidden] {
+      display: none !important;
+    }
+
+    .art-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--art-ratio);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0d0f15;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .art-card.is-result {
+      border-color: rgba(125, 211, 252, 0.42);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(125, 211, 252, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .art-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle dark bottom gradient so corner label is crisp */
+    .art-card::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 30%;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0) 0%, rgba(6, 7, 10, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .art-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(8, 10, 14, 0.66);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #f1f5f9;
+      letter-spacing: 0.02em;
+    }
+
+    .art-tag .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #94a3b8;
+    }
+
+    .art-card.is-result .art-tag {
+      border-color: rgba(125, 211, 252, 0.40);
+      color: #e0f2fe;
+    }
+
+    .art-card.is-result .art-tag .tag-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+      animation: dotPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Floating connector badge over the seam */
+    .seam-arrow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 12, 18, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #bae6fd;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), 0 0 18px rgba(56, 189, 248, 0.25);
+      pointer-events: none;
+    }
+
+    .seam-arrow svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Interactive Split-Compare Slider Stage */
+    .split-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .split-frame {
+      position: relative;
+      height: min(62svh, 500px);
+      aspect-ratio: var(--art-ratio);
+      max-width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0d0f15;
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      box-shadow:
+        0 30px 76px rgba(0, 0, 0, 0.75),
+        0 0 46px rgba(125, 211, 252, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .split-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .split-top-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      pointer-events: none;
+    }
+
+    .split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(186, 230, 253, 0.3), rgba(255, 255, 255, 0.96), rgba(186, 230, 253, 0.3));
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: var(--split);
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: rgba(10, 12, 18, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(125, 211, 252, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      cursor: ew-resize;
+      outline: none;
+    }
+
+    .split-knob:focus-visible {
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.75), 0 10px 28px rgba(0, 0, 0, 0.72);
+    }
+
+    .split-knob svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .split-frame::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 24%;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0) 0%, rgba(6, 7, 10, 0.62) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .split-tag-left {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .split-tag-right {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 5;
+      pointer-events: none;
+      border-color: rgba(125, 211, 252, 0.42);
+      color: #e0f2fe;
+    }
+
+    .split-tag-right .tag-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+      animation: dotPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Mode Switcher under the artwork */
+    .view-switcher {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(10, 12, 17, 0.66);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .view-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .view-btn:hover {
+      color: #e5e7eb;
+    }
+
+    .view-btn.is-active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* -------------------------------------------------------
+       Responsive Layout
+       ------------------------------------------------------- */
+    @media (max-width: 920px) {
+      body {
+        justify-content: flex-start;
+        padding: 72px 20px 36px;
+      }
+
+      .bg-scrim {
+        background:
+          radial-gradient(ellipse 85% 65% at 50% 28%,
+            rgba(6, 7, 10, 0.76) 0%,
+            rgba(6, 7, 10, 0.42) 64%,
+            rgba(6, 7, 10, 0.25) 100%),
+          linear-gradient(180deg, rgba(6, 7, 10, 0.35), rgba(6, 7, 10, 0.55));
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        max-width: 580px;
+      }
+
+      .copy-col {
+        align-items: center;
+        text-align: center;
+      }
+
+      .brand-desc {
+        max-width: 480px;
+      }
+
+      .spec-grid {
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .stage-tilt {
+        max-width: 540px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 66px 14px 28px;
+      }
+
+      .lang-switch {
+        top: 14px;
+        right: 14px;
+      }
+
+      .brand-title {
+        font-size: 2.75rem;
+      }
+
+      .spec-grid {
+        gap: 8px;
+      }
+
+      .spec-item {
+        padding: 11px 11px;
+        gap: 9px;
+      }
+
+      .spec-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+      }
+
+      .spec-icon svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .pair-stage {
+        gap: 10px;
+      }
+
+      .art-card {
+        border-radius: 16px;
+      }
+
+      .art-tag {
+        bottom: 8px;
+        left: 8px;
+        padding: 4px 8px;
+        font-size: 0.65rem;
+      }
+
+      .seam-arrow {
+        width: 28px;
+        height: 28px;
+      }
+
+      .split-frame {
+        height: auto;
+        width: min(100%, 340px);
+        border-radius: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-col,
+      .stage-col,
+      .ambient-aura,
+      .status-dot,
+      .art-card.is-result .art-tag .tag-dot,
+      .split-tag-right .tag-dot {
+        animation: none;
+      }
+      .stage-tilt {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Viewport RGB Wave Canvas -->
+  <canvas id="loader-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <!-- Language Switcher -->
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button id="btn-zh" type="button" class="lang-option is-active" aria-pressed="true">繁中</button>
+    <button id="btn-en" type="button" class="lang-option" aria-pressed="false">EN</button>
+  </div>
+
+  <!-- Main Split Hero -->
+  <main class="hero-grid">
+    <!-- Left Column: Brand & Specs -->
+    <section class="copy-col" aria-label="LiveAnime">
+      <div class="status-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="txt-badge">Coming Soon · 開發中</span>
+      </div>
+
+      <h1 class="brand-title">LiveAnime</h1>
+
+      <p id="txt-desc" class="brand-desc">
+        將單張圖片轉為動態角色。<br />
+        全本地運算，一鍵拆層、生成扭曲與圖層動畫，<br />
+        直接匯出 GIF 或 MP4。
+      </p>
+
+      <div class="spec-grid" aria-label="Core Features">
+        <div class="spec-item">
+          <span class="spec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+              <path d="m3 12 9 5 9-5" />
+              <path d="m3 16 9 5 9-5" />
+            </svg>
+          </span>
+          <div class="spec-text">
+            <div id="spec-1-t" class="spec-title">一鍵自動拆層</div>
+            <div id="spec-1-s" class="spec-sub">單圖智慧分離前景部件</div>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+              <path d="M12 10v6" />
+              <path d="m9 13 3 3 3-3" />
+            </svg>
+          </span>
+          <div class="spec-text">
+            <div id="spec-2-t" class="spec-title">匯入已分圖層</div>
+            <div id="spec-2-s" class="spec-sub">延續既有分層直接製作</div>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2.5-4.5 5-4.5 7.5 0s5 4.5 7.5 0 3.5-4.5 5-2" />
+              <path d="M2 17c2.5-4.5 5-4.5 7.5 0s5 4.5 7.5 0 3.5-4.5 5-2" />
+            </svg>
+          </span>
+          <div class="spec-text">
+            <div id="spec-3-t" class="spec-title">扭曲與圖層動畫</div>
+            <div id="spec-3-s" class="spec-sub">一鍵生成柔和角色律動</div>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="m10 9 5 3-5 3V9Z" />
+            </svg>
+          </span>
+          <div class="spec-text">
+            <div id="spec-4-t" class="spec-title">匯出 GIF / MP4</div>
+            <div id="spec-4-s" class="spec-sub">隨時輸出成品自由分享</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="meta-line">
+        <span id="txt-meta-1">全本地運算</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span id="txt-meta-2">預計開源分享</span>
+      </footer>
+    </section>
+
+    <!-- Right Column: Showcase Stage -->
+    <section class="stage-col" aria-label="Before and after showcase">
+      <div class="ambient-aura" aria-hidden="true"></div>
+
+      <div id="stage-tilt" class="stage-tilt">
+        <!-- Mode 1: Side-by-Side Portrait Pair -->
+        <div id="pair-stage" class="pair-stage">
+          <figure class="art-card">
+            <img id="pair-orig" src="original.jpg" alt="靜態原圖" />
+            <figcaption class="art-tag">
+              <span class="tag-dot" aria-hidden="true"></span>
+              <span id="tag-orig">靜態原圖</span>
+            </figcaption>
+          </figure>
+
+          <div class="seam-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </div>
+
+          <figure class="art-card is-result">
+            <img id="pair-gif" src="demo.gif" alt="生成後的動態角色 GIF" />
+            <figcaption class="art-tag">
+              <span class="tag-dot" aria-hidden="true"></span>
+              <span id="tag-gif">生成動畫 · GIF</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Mode 2: Interactive Split Compare Slider -->
+        <div id="split-wrap" class="split-wrap" hidden>
+          <div id="split-frame" class="split-frame">
+            <img id="split-gif" src="demo.gif" alt="生成後的動態角色 GIF" />
+            <div class="split-top-layer">
+              <img id="split-orig" src="original.jpg" alt="靜態原圖" />
+            </div>
+            <div class="split-divider" aria-hidden="true"></div>
+            <button id="split-knob" class="split-knob" type="button" role="slider"
+              aria-label="比較靜態原圖與動態結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18-6-6 6-6" />
+                <path d="m15 6 6 6-6 6" />
+              </svg>
+            </button>
+            <span class="art-tag split-tag-left">
+              <span class="tag-dot" aria-hidden="true"></span>
+              <span id="split-tag-l">原圖</span>
+            </span>
+            <span class="art-tag split-tag-right">
+              <span class="tag-dot" aria-hidden="true"></span>
+              <span id="split-tag-r">GIF</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Mode Switcher -->
+      <div class="view-switcher" role="tablist" aria-label="Preview mode">
+        <button id="tab-pair" type="button" role="tab" class="view-btn is-active" aria-selected="true">並排對比</button>
+        <button id="tab-split" type="button" role="tab" class="view-btn" aria-selected="false">滑桿比較</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Auto-match Container Ratio to original.jpg
+    // =========================================================================
+    const pairOrigImg = document.getElementById('pair-orig');
+    function syncArtworkRatio() {
+      if (pairOrigImg.naturalWidth > 0 && pairOrigImg.naturalHeight > 0) {
+        const ratio = pairOrigImg.naturalWidth / pairOrigImg.naturalHeight;
+        document.documentElement.style.setProperty('--art-ratio', ratio.toFixed(4));
+      }
+    }
+    if (pairOrigImg.complete) {
+      syncArtworkRatio();
+    } else {
+      pairOrigImg.addEventListener('load', syncArtworkRatio);
+    }
+
+    // =========================================================================
+    // 2. Bilingual Copy Switcher (繁中 / EN)
+    // =========================================================================
+    const COPY = {
+      'zh-Hant': {
+        badge: 'Coming Soon · 開發中',
+        descHtml: '將單張圖片轉為動態角色。<br />全本地運算，一鍵拆層、生成扭曲與圖層動畫，<br />直接匯出 GIF 或 MP4。',
+        specs: [
+          ['一鍵自動拆層', '單圖智慧分離前景部件'],
+          ['匯入已分圖層', '延續既有分層直接製作'],
+          ['扭曲與圖層動畫', '一鍵生成柔和角色律動'],
+          ['匯出 GIF / MP4', '隨時輸出成品自由分享']
+        ],
+        meta1: '全本地運算',
+        meta2: '預計開源分享',
+        tagOrig: '靜態原圖',
+        tagGif: '生成動畫 · GIF',
+        splitL: '原圖',
+        splitR: 'GIF',
+        tabPair: '並排對比',
+        tabSplit: '滑桿比較',
+        altOrig: '靜態原圖',
+        altGif: '生成後的動態角色 GIF',
+        knobLabel: '比較靜態原圖與動態結果'
+      },
+      'en': {
+        badge: 'Coming Soon · In Development',
+        descHtml: 'Turn a single illustration into an animated character.<br />Fully local—one-click layer splitting, warp &amp; layer animation,<br />exported directly to GIF or MP4.',
+        specs: [
+          ['Auto Layer Split', 'Separate parts in one click'],
+          ['Layered Import', 'Start from existing layers'],
+          ['Warp & Layer Anim', 'Generate natural character motion'],
+          ['GIF / MP4 Export', 'Share-ready output anytime']
+        ],
+        meta1: 'Fully Local',
+        meta2: 'Open Source Soon',
+        tagOrig: 'Original',
+        tagGif: 'Animated · GIF',
+        splitL: 'Original',
+        splitR: 'GIF',
+        tabPair: 'Side by Side',
+        tabSplit: 'Split View',
+        altOrig: 'Original static illustration',
+        altGif: 'Generated animated character GIF',
+        knobLabel: 'Compare original image and animated output'
+      }
+    };
+
+    const btnZh = document.getElementById('btn-zh');
+    const btnEn = document.getElementById('btn-en');
+
+    function setLanguage(lang) {
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+
+      btnZh.classList.toggle('is-active', lang === 'zh-Hant');
+      btnZh.setAttribute('aria-pressed', String(lang === 'zh-Hant'));
+      btnEn.classList.toggle('is-active', lang === 'en');
+      btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+
+      document.getElementById('txt-badge').textContent = t.badge;
+      document.getElementById('txt-desc').innerHTML = t.descHtml;
+      t.specs.forEach(([title, sub], i) => {
+        document.getElementById(`spec-${i + 1}-t`).textContent = title;
+        document.getElementById(`spec-${i + 1}-s`).textContent = sub;
+      });
+      document.getElementById('txt-meta-1').textContent = t.meta1;
+      document.getElementById('txt-meta-2').textContent = t.meta2;
+      document.getElementById('tag-orig').textContent = t.tagOrig;
+      document.getElementById('tag-gif').textContent = t.tagGif;
+      document.getElementById('split-tag-l').textContent = t.splitL;
+      document.getElementById('split-tag-r').textContent = t.splitR;
+      document.getElementById('tab-pair').textContent = t.tabPair;
+      document.getElementById('tab-split').textContent = t.tabSplit;
+      document.getElementById('pair-orig').alt = t.altOrig;
+      document.getElementById('pair-gif').alt = t.altGif;
+      document.getElementById('split-orig').alt = t.altOrig;
+      document.getElementById('split-gif').alt = t.altGif;
+      document.getElementById('split-knob').setAttribute('aria-label', t.knobLabel);
+    }
+
+    btnZh.addEventListener('click', () => setLanguage('zh-Hant'));
+    btnEn.addEventListener('click', () => setLanguage('en'));
+
+    // =========================================================================
+    // 3. View Mode Toggle (Side-by-Side / Split Slider)
+    // =========================================================================
+    const tabPair = document.getElementById('tab-pair');
+    const tabSplit = document.getElementById('tab-split');
+    const pairStage = document.getElementById('pair-stage');
+    const splitWrap = document.getElementById('split-wrap');
+
+    function setViewMode(mode) {
+      const isPair = mode === 'pair';
+      pairStage.hidden = !isPair;
+      splitWrap.hidden = isPair;
+      tabPair.classList.toggle('is-active', isPair);
+      tabPair.setAttribute('aria-selected', String(isPair));
+      tabSplit.classList.toggle('is-active', !isPair);
+      tabSplit.setAttribute('aria-selected', String(!isPair));
+    }
+
+    tabPair.addEventListener('click', () => setViewMode('pair'));
+    tabSplit.addEventListener('click', () => setViewMode('split'));
+
+    // Interactive Split Drag Control
+    const splitFrame = document.getElementById('split-frame');
+    const splitKnob = document.getElementById('split-knob');
+    let splitPct = 50;
+    let draggingSplit = false;
+
+    function applySplit(pct) {
+      splitPct = Math.max(2, Math.min(98, pct));
+      document.documentElement.style.setProperty('--split', `${splitPct.toFixed(2)}%`);
+      splitKnob.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    }
+
+    function updateSplitFromEvent(clientX) {
+      const rect = splitFrame.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      applySplit(((clientX - rect.left) / rect.width) * 100);
+    }
+
+    splitFrame.addEventListener('pointerdown', (e) => {
+      draggingSplit = true;
+      splitFrame.setPointerCapture(e.pointerId);
+      updateSplitFromEvent(e.clientX);
+    });
+
+    splitFrame.addEventListener('pointermove', (e) => {
+      if (!draggingSplit) return;
+      updateSplitFromEvent(e.clientX);
+    });
+
+    const endDrag = (e) => {
+      if (!draggingSplit) return;
+      draggingSplit = false;
+      try { splitFrame.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    splitFrame.addEventListener('pointerup', endDrag);
+    splitFrame.addEventListener('pointercancel', endDrag);
+
+    splitKnob.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(splitPct - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(splitPct + 5); }
+    });
+
+    // =========================================================================
+    // 4. Subtle Pointer Parallax & Micro-Tilt on Stage
+    // =========================================================================
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const stageTilt = document.getElementById('stage-tilt');
+
+    window.addEventListener('pointermove', (e) => {
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      const nx = (e.clientX / w) * 2 - 1;
+      const ny = (e.clientY / h) * 2 - 1;
+      pointer.tx = Math.max(-1, Math.min(1, nx));
+      pointer.ty = Math.max(-1, Math.min(1, ny));
+
+      if (!prefersReducedMotion && e.pointerType === 'mouse' && window.innerWidth > 920 && !draggingSplit) {
+        const rx = -ny * 2.0;
+        const ry = nx * 2.4;
+        stageTilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+      stageTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // =========================================================================
+    // 5. Full-Viewport WebGL RGB Sub-Pixel Wave (+ Canvas 2D Fallback)
+    // =========================================================================
+    const canvas = document.getElementById('loader-canvas');
+
+    const PARAMS = {
+      density: 68,
+      amplitude: 0.40,
+      speed: prefersReducedMotion ? 0.16 : 0.85,
+      dispersion: 0.92
+    };
+
+    const VS_SOURCE = `
+      attribute vec2 a_pos;
+      void main() {
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const FS_SOURCE = `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_pointer;
+      uniform float u_density;
+      uniform float u_amp;
+      uniform float u_dispersion;
+
+      float waveHeight(vec2 p, float t) {
+        float w1 = sin(p.x * 2.25 - t * 1.05) * cos(p.y * 1.75 + t * 0.68);
+        float w2 = sin((p.x + p.y) * 1.48 - t * 0.78) * 0.52;
+        float ridgeDist = (p.y - 0.18 * sin(p.x * 1.65 - t * 0.82)) * 2.15;
+        float ridge = exp(-(ridgeDist * ridgeDist)) * 0.62;
+        return (w1 + w2 + ridge) * u_amp;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));
+        float aspect = u_res.x / max(u_res.y, 1.0);
+
+        vec2 p = (uv - 0.5) * vec2(aspect * 2.4, 2.4);
+        p += u_pointer * vec2(0.36, 0.28);
+
+        float tiltY = p.y + 0.20 * sin(p.x * 1.35 + u_time * 0.48);
+        float depth = clamp(0.60 + 0.30 * (uv.y - 0.5) + 0.08 * u_pointer.y, 0.35, 1.0);
+
+        float cells = u_density;
+        vec2 gridCoord = vec2(p.x * cells * 0.34, tiltY * cells * 0.34);
+        vec2 cellId = floor(gridCoord);
+        vec2 cellUv = fract(gridCoord) - 0.5;
+
+        vec2 cellCenterWorld = (cellId + 0.5) / (cells * 0.34);
+        float h = waveHeight(cellCenterWorld, u_time);
+
+        float hDx = waveHeight(cellCenterWorld + vec2(0.08, 0.0), u_time) - h;
+        float hDy = waveHeight(cellCenterWorld + vec2(0.0, 0.08), u_time) - h;
+        float lighting = clamp(0.62 + (hDx * 1.85 - hDy * 1.35) + h * 0.52, 0.20, 1.35);
+
+        float disp = u_dispersion * 0.135;
+        float radiusBase = mix(0.15, 0.32, clamp(0.5 + h * 0.72, 0.0, 1.0)) * depth;
+
+        float rDot = smoothstep(radiusBase * 1.15, radiusBase * 0.16, length(cellUv - vec2(-disp, disp * 0.35)));
+        float gDot = smoothstep(radiusBase * 1.15, radiusBase * 0.16, length(cellUv - vec2(0.0, -disp * 0.25)));
+        float bDot = smoothstep(radiusBase * 1.15, radiusBase * 0.16, length(cellUv - vec2(disp, disp * 0.35)));
+
+        float edgeDist = length((uv - 0.5) * vec2(1.12, 1.12));
+        float envelope = mix(0.46, 1.0, smoothstep(1.0, 0.14, edgeDist));
+        float intensity = lighting * (0.42 + 0.52 * depth) * (0.64 + 0.42 * envelope) * 0.86;
+
+        // Slightly refined pastel-leaning RGB balance to pair smoothly with illustration art
+        vec3 rgb = vec3(
+          rDot * (0.86 + 0.28 * sin(cellId.x * 0.18 + u_time)),
+          gDot * (0.82 + 0.26 * cos(cellId.y * 0.18 - u_time)),
+          bDot * (1.02 + 0.28 * sin((cellId.x + cellId.y) * 0.14 + u_time))
+        ) * intensity;
+
+        vec3 sheen = mix(vec3(0.03, 0.07, 0.15), vec3(0.16, 0.10, 0.20), clamp(0.5 + h, 0.0, 1.0));
+        vec3 baseBg = vec3(0.024, 0.027, 0.039);
+        gl_FragColor = vec4(baseBg + rgb + sheen * envelope * 0.20, 1.0);
+      }
+    `;
+
+    let gl = null;
+    let useWebGL = false;
+    let glUniforms = null;
+    let ctx2d = null;
+
+    function initWebGL() {
+      gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      if (!gl) return false;
+
+      const compile = (type, src) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, VS_SOURCE);
+      const fs = compile(gl.FRAGMENT_SHADER, FS_SOURCE);
+      if (!vs || !fs) return false;
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1, 1, -1, -1, 1,
+        -1, 1, 1, -1, 1, 1
+      ]), gl.STATIC_DRAW);
+
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      glUniforms = {
+        res: gl.getUniformLocation(prog, 'u_res'),
+        time: gl.getUniformLocation(prog, 'u_time'),
+        pointer: gl.getUniformLocation(prog, 'u_pointer'),
+        density: gl.getUniformLocation(prog, 'u_density'),
+        amp: gl.getUniformLocation(prog, 'u_amp'),
+        dispersion: gl.getUniformLocation(prog, 'u_dispersion')
+      };
+      return true;
+    }
+
+    useWebGL = initWebGL();
+    if (!useWebGL) {
+      ctx2d = canvas.getContext('2d');
+    }
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      useWebGL = false;
+      ctx2d = canvas.getContext('2d');
+    });
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(window.innerWidth * dpr));
+      const h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      if (useWebGL && gl) {
+        gl.viewport(0, 0, w, h);
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function renderFallback2D(t) {
+      if (!ctx2d) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      ctx2d.save();
+      ctx2d.scale(dpr, dpr);
+      ctx2d.fillStyle = '#06070a';
+      ctx2d.fillRect(0, 0, w, h);
+
+      const step = Math.max(12, Math.round(28 - (PARAMS.density - 32) * 0.22));
+      const disp = PARAMS.dispersion * 2.2;
+
+      for (let y = 0; y < h; y += step) {
+        const ny = y / h;
+        for (let x = 0; x < w; x += step) {
+          const nx = x / w;
+          const wave = Math.sin(nx * 6.5 - t * 1.2) * Math.cos(ny * 4.8 + t * 0.75) * PARAMS.amplitude * 16;
+          const depth = 0.42 + 0.54 * ny;
+          const r = Math.max(1.1, step * 0.17 * depth);
+          const py = y + wave + pointer.y * 10;
+          const px = x + pointer.x * 10;
+
+          ctx2d.fillStyle = `rgba(255, 95, 118, ${0.55 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px - disp, py + disp * 0.38, r, 0, Math.PI * 2); ctx2d.fill();
+
+          ctx2d.fillStyle = `rgba(92, 224, 152, ${0.52 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px, py - disp * 0.28, r, 0, Math.PI * 2); ctx2d.fill();
+
+          ctx2d.fillStyle = `rgba(98, 168, 255, ${0.60 * depth})`;
+          ctx2d.beginPath(); ctx2d.arc(px + disp, py + disp * 0.38, r, 0, Math.PI * 2); ctx2d.fill();
+        }
+      }
+      ctx2d.restore();
+    }
+
+    let simTime = 0;
+    let lastNow = performance.now();
+
+    function tick(now) {
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+      simTime += dt * PARAMS.speed;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.07;
+      pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+      if (useWebGL && gl) {
+        gl.uniform2f(glUniforms.res, canvas.width, canvas.height);
+        gl.uniform1f(glUniforms.time, simTime);
+        gl.uniform2f(glUniforms.pointer, pointer.x, pointer.y);
+        gl.uniform1f(glUniforms.density, PARAMS.density);
+        gl.uniform1f(glUniforms.amp, PARAMS.amplitude);
+        gl.uniform1f(glUniforms.dispersion, PARAMS.dispersion);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      } else if (ctx2d) {
+        renderFallback2D(simTime);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    setLanguage('zh-Hant');
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
