@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>開發中｜LiveAnime</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="soon">
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="bar">
+  <i class="lens" data-rim="20" data-bend="13" data-frost="5"></i>
+  <a class="brand" href="index.html" aria-label="LiveAnime"><img src="media/icon.png" width="30" height="30" alt=""><span>LiveAnime</span></a>
+  <label class="tongue"><span class="sr" data-t="language">語言</span><select id="language"></select></label>
+</header>
+<main id="main">
+  <section class="hero">
+    <article class="card words"><i class="lens"></i>
+      <h1 class="dots" data-t="soon">開發中</h1>
+      <div>
+        <p><strong id="what"></strong> <span data-t="soon_text">正式發布之後，同一個按鈕就會直接帶你過去。</span></p>
+        <div class="actions"><a class="button main press" href="index.html" data-t="back">回到首頁</a></div>
+      </div>
+    </article>
+    <figure class="card pic star" id="star"></figure>
+  </section>
+</main>
+<script src="text.js"></script>
+<script src="glass.js"></script>
+<script src="wall.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

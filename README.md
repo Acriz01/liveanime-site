@@ -1,44 +1,36 @@
 <div align="center">
 
-# LiveAnime
+[![LiveAnime: one picture, alive](media/share.jpg)](https://acriz01.github.io/liveanime-site/)
 
-將單張圖片轉為動態角色，全本地運算，一鍵拆層、生成扭曲與圖層動畫並匯出 GIF/MP4。
-
-**[前往展示頁面 →](https://acriz01.github.io/liveanime-site/)** · Coming Soon（開發中）
+**[前往網站 / Visit the site](https://acriz01.github.io/liveanime-site/)**
 
 </div>
 
-| 靜態原圖 | 生成動畫（GIF） |
-| :---: | :---: |
-| <img src="original.jpg" alt="靜態原圖" width="320" /> | <img src="demo.gif" alt="生成後的動態角色 GIF" width="320" /> |
+這裡是 **LiveAnime** 的宣傳網站。LiveAnime 把一張動漫圖片變成頭尾相接的動畫，全部在自己的電腦上執行。工具本身還在開發，之後會開源。
 
-## 主要特色
+網站有繁體中文、简体中文、English、日本語和한국어，用 GitHub Pages 直接顯示，不需要編譯。所有範例動畫都是用 LiveAnime 做的。
 
-* **全本地運算**：免上傳雲端，直接在本機執行處理。
-* **一鍵自動拆層**：從單張靜態圖片自動分離角色部件。
-* **匯入已分圖層**：也可直接從既有的分層專案開始製作。
-* **扭曲與圖層動畫**：一鍵生成柔和自然的角色動態。
-* **匯出 GIF / MP4**：輸出成品即可直接分享或使用。
-* **其他更多功能**
+## 檔案
 
-## 關於此倉庫
+| 檔案 | 內容 |
+|---|---|
+| `index.html`、`soon.html` | 首頁；「開發中」頁 |
+| `text.js` | 五種語言的全部文字 |
+| `site.js` | 頁面的行為。**按鈕要連到哪裡，改最上面的 `LINKS`** |
+| `glass.js` | 液態玻璃：邊緣的折射、跟著滑鼠走的亮邊 |
+| `wall.js` | 背景的點陣桌布（WebGL） |
+| `site.css` | 外觀 |
+| `media`、`fonts` | 動畫和圖片；字型 |
 
-此倉庫用於託管 **LiveAnime** 的 GitHub Pages 展示網站與預覽素材；工具本體仍在開發中，完成後預計以開源方式分享。
+- LiveAnime 公開之後，把 `LINKS` 的 `download` 和 `project` 填上網址就好，寫法在 `site.js` 裡。
+- 字型只留下網站用到的字。改文字時用到新的字，會改用電腦內建的字型顯示。
+- 玻璃邊緣的折射只有 Chrome、Edge 這類瀏覽器做得到。其他瀏覽器，還有跑不動的電腦，會自動改成霧面玻璃。
+- 直接點兩下 `index.html` 也能看。這時需要 `local-media.js`，它只給自己的電腦用，不會放上 GitHub。
 
-<details>
-<summary>English</summary>
+## English
 
-Turn a single illustration into an animated character—fully local, with one-click layer splitting, warp & layer animation, and GIF/MP4 export.
+This is the website of **LiveAnime**, a tool that turns one anime picture into a seamless loop on your own computer. LiveAnime itself is still being made and will be open source. The site is plain HTML, CSS and JavaScript with no build step; every animation on it was made with LiveAnime. The addresses behind the buttons are in `LINKS` at the top of `site.js`.
 
-**[Visit Preview Site →](https://acriz01.github.io/liveanime-site/)** · Coming Soon (In Development)
+## License
 
-* **Fully Local**: Everything runs locally with no cloud upload required.
-* **Auto Layer Split**: Separate parts from a single image in one click.
-* **Layered Import**: Start directly from an existing layered project.
-* **Warp & Layer Animation**: Generate smooth character motion automatically.
-* **GIF / MP4 Export**: Export ready-to-share animations anytime.
-* **And More**
-
-This repository hosts the GitHub Pages showcase site and preview assets for **LiveAnime**. The main application is currently in development and planned to be shared as open source.
-
-</details>
+The code is under the [MIT License](LICENSE), © 2026 Acriz Lu. The characters were generated with AI image tools. The fonts have their own license, see [fonts/OFL.txt](fonts/OFL.txt).
